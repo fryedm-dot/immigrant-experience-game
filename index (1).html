@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1900: The Immigrant Experience</title>
+<style>
+:root{--navy:#173b67;--blue:#2878a8;--teal:#20a6a6;--gold:#ffc857;--coral:#f26b5b;--cream:#fff8e8;--ink:#243247;--green:#4c9b68}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:linear-gradient(135deg,#bde8f2,#fce3a5 55%,#ffd1c7);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.55}
+#immigrant-game{max-width:1000px;margin:0 auto}
+.screen{background:var(--cream);border:4px solid white;border-radius:22px;padding:clamp(16px,3vw,30px);margin:12px 0;box-shadow:0 8px 0 rgba(23,59,103,.12)}
+.hidden{display:none!important}
+.hero{background:linear-gradient(120deg,#173b67,#2878a8 60%,#20a6a6);color:white;text-align:center;padding:25px 16px;border-radius:17px;border:4px solid #fff}
+.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.1;margin:4px 0 10px;color:#fff;text-shadow:2px 3px 0 #173b67}
+.hero p{font-size:19px;margin:0}
+h2{color:var(--navy);font-size:clamp(23px,3vw,30px);margin:12px 0}
+h3{color:var(--navy);margin:8px 0}
+p{margin:10px 0}
+.art{background:#bce8f2;border:3px solid white;border-radius:17px;overflow:hidden;margin:16px 0;box-shadow:0 3px 0 rgba(23,59,103,.12)}
+.art svg{display:block;width:100%;height:auto}
+button{font:700 16px Arial,sans-serif;border:0;border-radius:13px;padding:13px 18px;margin:6px 5px 6px 0;background:var(--blue);color:#fff;cursor:pointer;box-shadow:0 4px 0 #174e72;transition:transform .12s,filter .12s}
+button:hover{filter:brightness(1.1);transform:translateY(-2px)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #174e72}
+.primary{background:var(--coral);box-shadow:0 4px 0 #a93c35;font-size:20px;padding:16px 28px}
+.choice{display:block;width:100%;text-align:left;background:#2878a8;padding:15px 17px;margin:11px 0;box-shadow:0 4px 0 #174e72}
+.choice small{display:block;color:#e8f7ff;font-weight:400;margin-top:5px;font-size:14px}
+.destination{background:#fff;border:3px solid #f4c45b;border-radius:17px;padding:15px;margin:13px 0}
+.destination:nth-of-type(2){border-color:#67c6c2}
+.destination:nth-of-type(3){border-color:#f28c78}
+label{display:block;font-weight:700;color:var(--navy);margin:13px 0 5px}
+input{display:block;width:100%;max-width:520px;padding:12px;border:2px solid #b6c9d6;border-radius:10px;font-size:17px;background:white}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat{background:#e3f3f6;border:2px solid white;border-radius:13px;padding:10px;text-align:center;font-weight:700;font-size:13px}
+.stat strong{display:block;font-size:20px;color:var(--navy);overflow-wrap:anywhere}
+.meter{height:16px;background:#d8dfe4;border-radius:20px;overflow:hidden;border:2px solid white}
+.meter span{display:block;height:100%;width:100%;background:var(--green);transition:width .25s}
+.story{font-size:18px;background:#fff;border-left:7px solid var(--teal);padding:15px;border-radius:10px;white-space:pre-line}
+.feedback{background:#fff1c9;border-left:7px solid var(--gold);padding:14px;border-radius:10px;margin:15px 0;white-space:pre-line;font-weight:600}
+.log{background:#edf4f7;border-radius:12px;padding:12px;max-height:190px;overflow:auto;font-size:14px}
+.log p{border-bottom:1px solid #d3e0e6;padding:5px;margin:0}
+.pill{display:inline-block;background:var(--gold);color:#553d09;padding:5px 11px;border-radius:20px;font-weight:700;font-size:13px;margin:4px}
+.reflection{background:#e8f5e9;border:2px dashed #69a77b;border-radius:14px;padding:15px}
+#ig-error{color:#a32323;font-weight:700;min-height:24px}
+@media(max-width:600px){body{padding:7px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.screen{padding:14px}.hero{padding:20px 12px}}
+</style>
+</head>
+<body>
+<div id="immigrant-game">
+<section id="ig-opening" class="screen">
+ <div class="hero"><div style="font-size:42px" aria-hidden="true">🚢 🗽 🧳</div><h1>1900: THE IMMIGRANT EXPERIENCE</h1><p>A Journey to a New Life in America</p></div>
+ <div class="art">
+ <svg viewBox="0 0 900 320" role="img" aria-label="A colorful cartoon steamship approaches Ellis Island">
+ <rect width="900" height="320" fill="#aee1f1"/><circle cx="760" cy="55" r="36" fill="#ffd166"/>
+ <path d="M0 210 Q180 185 360 210 T720 205 T900 210 V320 H0Z" fill="#36a6bd"/>
+ <path d="M0 245 Q180 220 360 245 T720 240 T900 245" fill="none" stroke="#e7fbff" stroke-width="7"/>
+ <path d="M75 205h265l-30 55H120z" fill="#29465b" stroke="#173b67" stroke-width="5"/>
+ <rect x="135" y="142" width="150" height="62" rx="8" fill="#fff1cf" stroke="#173b67" stroke-width="4"/>
+ <rect x="165" y="95" width="28" height="48" fill="#f26b5b"/><rect x="225" y="95" width="28" height="48" fill="#f26b5b"/>
+ <g fill="#fff"><circle cx="177" cy="78" r="18"/><circle cx="197" cy="58" r="23"/><circle cx="239" cy="78" r="18"/><circle cx="259" cy="56" r="23"/></g>
+ <rect x="560" y="112" width="235" height="108" fill="#e9b879" stroke="#8d5738" stroke-width="5"/>
+ <path d="M535 115l143-82 145 82z" fill="#c65d4b" stroke="#8d5738" stroke-width="5"/>
+ <rect x="650" y="145" width="48" height="75" fill="#8d5738"/><g fill="#b9e8f1"><rect x="585" y="140" width="38" height="34"/><rect x="735" y="140" width="38" height="34"/></g>
+ <text x="675" y="250" font-size="25" text-anchor="middle" font-weight="bold" fill="#fff">ELLIS ISLAND</text>
+ <text x="210" y="295" font-size="22" text-anchor="middle" font-weight="bold" fill="#fff">A NEW LIFE BEGINS!</text>
+ </svg></div>
+ <h2>🎉 You've Made It Through!</h2>
+ <p>The year is <strong>1900</strong>. After weeks at sea, you have arrived in America. You've passed inspection and made it through the <strong>Stairs of Separation</strong>.</p>
+ <p>You stand at Ellis Island, ready to begin a new life. Ahead is a country full of opportunity—but also uncertainty. Where will you work? Where will you live? What challenges will you face?</p>
+ <h2>🧭 Where Will Your Journey Take You?</h2>
+ <p>Click below to enter the information from the character you created in class.</p>
+ <div style="text-align:center"><button type="button" class="primary" id="ig-start">START YOUR JOURNEY ➜</button></div>
+</section>
+
+<section id="ig-character" class="screen hidden">
+ <h2>🧳 Create Your Character</h2><p>Enter the information from your character sheet. Your story begins in 1900.</p>
+ <label for="ig-name">Character name</label><input id="ig-name" maxlength="40" placeholder="Your character's name">
+ <label for="ig-age">Age</label><input id="ig-age" type="number" min="1" max="85" value="20">
+ <label for="ig-country">Country of origin</label><input id="ig-country" maxlength="40" placeholder="Example: Italy, Ireland, Germany">
+ <label for="ig-money">Starting money ($)</label><input id="ig-money" type="number" min="0" max="10000" value="100">
+ <label for="ig-health">Starting health (1–100)</label><input id="ig-health" type="number" min="1" max="100" value="100">
+ <p>Your money and health will change as you make decisions.</p>
+ <div id="ig-error" aria-live="polite"></div>
+ <button type="button" class="primary" id="ig-continue">CONTINUE ➜</button><button type="button" id="ig-back">BACK</button>
+</section>
+
+<section id="ig-destination" class="screen hidden">
+ <h2>🚂 Your First Big Decision</h2><p id="ig-intro"></p><div class="art" id="ig-destination-art"></div>
+ <div class="destination"><h3>🏙️ 1. New York City</h3><p>Live in a crowded tenement, search for factory work, and encounter political bosses, poverty, and the challenges of urban life.</p><button type="button" class="choice" data-place="ny">TRAVEL TO NEW YORK CITY</button></div>
+ <div class="destination"><h3>🏭 2. Chicago, Illinois</h3><p>Travel west by railroad. Find work in steel mills, factories, or the stockyards. Experience industrial growth and labor struggles.</p><button type="button" class="choice" data-place="chicago">TRAVEL TO CHICAGO</button></div>
+ <div class="destination"><h3>🌽 3. Iowa</h3><p>Leave the crowded cities behind. Find farm work, rent land, grow crops, and face the unpredictable challenges of farming.</p><button type="button" class="choice" data-place="iowa">TRAVEL TO IOWA</button></div>
+ <div id="ig-travel-error" aria-live="polite" style="color:#a32323;font-weight:bold"></div>
+</section>
+
+<section id="ig-game" class="screen hidden">
+ <h2 id="ig-scene-title">Your New Life</h2>
+ <div class="stats">
+ <div class="stat">🧑 CHARACTER<strong id="ig-display-name"></strong></div><div class="stat">🎂 AGE<strong id="ig-display-age"></strong></div><div class="stat">📅 YEAR<strong id="ig-display-year">1900</strong></div>
+ <div class="stat">💰 MONEY<strong id="ig-display-money">$0</strong></div><div class="stat">❤️ HEALTH<strong id="ig-display-health">100</strong></div><div class="stat">📍 LOCATION<strong id="ig-display-location"></strong></div>
+ </div>
+ <p><strong>Health</strong></p><div class="meter"><span id="ig-health-meter"></span></div>
+ <div class="art" id="ig-scene-art"></div><div class="story" id="ig-story"></div>
+ <div id="ig-feedback" class="feedback hidden" aria-live="polite"></div>
+ <h3 id="ig-choice-title">🤔 What will you do?</h3><div id="ig-choices"></div>
+ <h3>📜 Your Journey Record</h3><div id="ig-log" class="log"></div>
+</section>
+
+<section id="ig-ending" class="screen hidden">
+ <div class="hero"><h1>🏁 The End of Your Journey</h1><p>Your story in America, 1900</p></div>
+ <h2>📖 Your Story</h2><p id="ig-ending-text"></p><h3>Final Character Record</h3><div id="ig-final-record" class="stats"></div>
+ <div class="reflection"><h2>🧠 Think Like a Historian</h2><ol><li>What was the most difficult challenge your character faced?</li><li>How did the location you chose affect your character's life?</li><li>How did money and health influence your decisions?</li><li>What does your experience teach you about immigration in 1900?</li></ol></div>
+ <button type="button" class="primary" id="ig-restart">↻ START A NEW JOURNEY</button>
+</section>
+</div>
+<script>
+(function(){
+"use strict";
+const root=document.getElementById("immigrant-game");
+const $=id=>document.getElementById(id);
+const screens=["ig-opening","ig-character","ig-destination","ig-game","ig-ending"];
+let p,scene;
+function fresh(){p={name:"",country:"",age:20,year:1900,money:100,health:100,location:"Ellis Island",job:"Unemployed",log:[],alive:true};scene="";}
+function show(id){screens.forEach(s=>$(s).classList.toggle("hidden",s!==id));}
+function addLog(message){p.log.push("Year "+p.year+": "+message);$("ig-log").replaceChildren();p.log.slice().reverse().forEach(entry=>{const el=document.createElement("p");el.textContent=entry;$("ig-log").appendChild(el);});}
+function stats(){$("ig-display-name").textContent=p.name;$("ig-display-age").textContent=p.age;$("ig-display-year").textContent=p.year;$("ig-display-money").textContent="$"+p.money;$("ig-display-health").textContent=p.health+"/100";$("ig-display-location").textContent=p.location;$("ig-health-meter").style.width=p.health+"%";$("ig-health-meter").style.background=p.health<30?"#e34b4b":p.health<60?"#f0a43a":"#4c9b68";}
+function picture(type){
+const art={
+ny:`<svg viewBox="0 0 800 260" role="img" aria-label="Cartoon New York tenement buildings"><rect width="800" height="260" fill="#bce8f2"/><circle cx="700" cy="48" r="28" fill="#ffd166"/><path d="M0 210h800v50H0z" fill="#77b77d"/><g stroke="#704b3b" stroke-width="5"><rect x="60" y="55" width="175" height="155" fill="#e89a68"/><rect x="260" y="25" width="190" height="185" fill="#f1bd76"/><rect x="475" y="70" width="160" height="140" fill="#d77e64"/></g><g fill="#b9e8f1"><path d="M85 80h35v35H85zM165 80h35v35h-35zM85 145h35v35H85zM165 145h35v35h-35zM290 55h38v35h-38zM380 55h38v35h-38zM290 120h38v35h-38zM380 120h38v35h-38zM505 95h35v35h-35zM570 95h35v35h-35z"/></g><text x="400" y="245" text-anchor="middle" font-size="24" font-weight="bold" fill="#173b67">NEW YORK CITY</text><g fill="#173b67"><circle cx="690" cy="185" r="12"/><path d="M680 198h20l8 35h-36z"/></g></svg>`,
+chicago:`<svg viewBox="0 0 800 260" role="img" aria-label="Cartoon Chicago factories"><rect width="800" height="260" fill="#bce8f2"/><path d="M0 210h800v50H0z" fill="#777e82"/><g stroke="#694b3e" stroke-width="5"><rect x="70" y="115" width="180" height="95" fill="#d58b5d"/><rect x="280" y="85" width="220" height="125" fill="#a9a99a"/><rect x="535" y="130" width="190" height="80" fill="#d58b5d"/><rect x="330" y="35" width="35" height="55" fill="#c65d4b"/><rect x="425" y="15" width="35" height="75" fill="#c65d4b"/></g><g fill="#fff"><circle cx="345" cy="24" r="18"/><circle cx="368" cy="12" r="22"/><circle cx="440" cy="12" r="18"/><circle cx="463" cy="2" r="20"/></g><g fill="#bce8f2"><rect x="95" y="140" width="35" height="30"/><rect x="165" y="140" width="35" height="30"/><rect x="310" y="110" width="38" height="30"/><rect x="400" y="110" width="38" height="30"/><rect x="570" y="150" width="38" height="30"/></g><text x="400" y="245" text-anchor="middle" font-size="24" font-weight="bold" fill="#173b67">CHICAGO INDUSTRIAL DISTRICT</text></svg>`,
+iowa:`<svg viewBox="0 0 800 260" role="img" aria-label="Cartoon Iowa farm and prairie"><rect width="800" height="260" fill="#bce8f2"/><circle cx="690" cy="45" r="30" fill="#ffd166"/><path d="M0 150Q200 110 400 155T800 145V260H0z" fill="#a8ce78"/><path d="M0 205Q200 165 400 210T800 195V260H0z" fill="#78ad64"/><rect x="285" y="100" width="190" height="110" fill="#f0bd76" stroke="#704b3b" stroke-width="5"/><path d="M260 105l120-85 120 85z" fill="#c65d4b" stroke="#704b3b" stroke-width="5"/><rect x="355" y="145" width="48" height="65" fill="#704b3b"/><rect x="305" y="120" width="38" height="35" fill="#bce8f2"/><rect x="420" y="120" width="38" height="35" fill="#bce8f2"/><text x="400" y="245" text-anchor="middle" font-size="24" font-weight="bold" fill="#173b67">IOWA • LIFE ON THE PRAIRIE</text><g fill="#fff"><path d="M85 55q20-25 40 0q20-25 40 0z"/></g></svg>`,
+train:`<svg viewBox="0 0 800 260" role="img" aria-label="Cartoon steam train"><rect width="800" height="260" fill="#bce8f2"/><path d="M0 205h800" stroke="#755d47" stroke-width="12"/><path d="M0 230h800" stroke="#755d47" stroke-width="12"/><rect x="210" y="100" width="340" height="105" rx="15" fill="#2878a8" stroke="#173b67" stroke-width="6"/><rect x="260" y="55" width="130" height="50" fill="#f26b5b" stroke="#173b67" stroke-width="5"/><rect x="300" y="25" width="40" height="32" fill="#f26b5b"/><rect x="420" y="75" width="85" height="35" fill="#fff1cf"/><circle cx="290" cy="205" r="34" fill="#303c4b" stroke="#fff" stroke-width="6"/><circle cx="485" cy="205" r="34" fill="#303c4b" stroke="#fff" stroke-width="6"/><g fill="#fff"><circle cx="310" cy="24" r="18"/><circle cx="335" cy="8" r="22"/></g><text x="400" y="255" text-anchor="middle" font-size="22" font-weight="bold" fill="#173b67">ALL ABOARD!</text></svg>`
+};
+$("ig-scene-art").innerHTML=art[type]||art.ny;
+}
+function clamp(){p.money=Math.max(0,Math.round(p.money));p.health=Math.max(0,Math.min(100,Math.round(p.health)));}
+function advance(){p.year++;p.age++;const r=Math.random();if(r<.12){p.health-=8;return "You become sick during the year and lose 8 health.";}if(r<.24){p.money-=8;return "The cost of living rises. You lose $8.";}if(r<.34){p.money+=10;return "You find a small opportunity and earn $10.";}return "Another year passes. Your life continues to change.";}
+function spend(n){if(p.money<n)return false;p.money-=n;return true;}
+function end(reason){p.alive=false;show("ig-ending");$("ig-ending-text").textContent=reason;const rows=[["Character",p.name],["Country",p.country],["Age",p.age],["Year",p.year],["Years in America",p.year-1900],["Location",p.location],["Occupation",p.job],["Final money","$"+p.money],["Final health",p.health+"/100"]];$("ig-final-record").replaceChildren();rows.forEach(([k,v])=>{const d=document.createElement("div");d.className="stat";const b=document.createElement("strong");b.textContent=v;d.textContent=k;d.appendChild(b);$("ig-final-record").appendChild(d);});}
+function sceneText(where){scene=where;$("ig-scene-title").textContent=where==="ny"?"🏙️ New York City":where==="chicago"?"🏭 Chicago": "🌽 Iowa";$("ig-story").textContent=where==="ny"?"You arrive in New York City. Immigrants crowd the streets, and tenement buildings fill entire neighborhoods. Factories offer work, but wages are low and working conditions can be dangerous. Political bosses sometimes help newcomers find jobs and housing, but often expect loyalty in return.":where==="chicago"?"You arrive in Chicago. Railroads, factories, steel mills, and stockyards dominate the city. Industrial jobs offer wages, but machinery, heat, and dangerous conditions put workers at risk.":"You arrive in Iowa. Farms and small towns stretch across the prairie. You can find farm work or try to grow crops yourself. Weather, supplies, and crop prices will determine whether you succeed.";picture(where);stats();$("ig-feedback").classList.add("hidden");renderChoices();}
+function perform(label,fn){const result=fn();if(result===null)return;clamp();addLog(label);stats();$("ig-feedback").textContent=result;$("ig-feedback").classList.remove("hidden");if(p.health<=0){end("Your health has fallen to zero. The difficult conditions of life in this period have ended your journey.");return;}if(p.age>=90){end("You have reached the age of 90. Your long journey through America has come to an end.");return;}renderChoices();}
+function renderChoices(){
+const c=[];
+if(scene==="ny"){
+c.push(["Rent a tenement room ($20)","Find a place to live in a crowded city.",()=>{if(!spend(20))return "You do not have enough money to rent a room.";p.job="Tenant";return "You rent a room in a crowded tenement. You have shelter, but sanitation and overcrowding remain problems.";}]);
+c.push(["Work in a garment factory","Earn $30. Long hours and dangerous conditions.",()=>{p.job="Garment factory worker";p.money+=30;p.health-=8;return "You earn $30 working in a garment factory. Long hours and dangerous conditions reduce your health.\n"+advance();}]);
+c.push(["Ask a political boss for help","Try to find work through a political organization.",()=>{if(Math.random()<.65){p.money+=15;p.job="Political organization laborer";return "The political organization helps you find a small job. You earn $15. You may be expected to support the political boss.";}p.money-=5;return "The political boss refuses to help without your support. You lose $5 in expenses.";}]);
+c.push(["Explore the neighborhood","Meet other immigrants and learn about city life.",()=>{p.health+=3;return "You meet neighbors who share advice about affordable food, housing, and jobs. You gain 3 health.";}]);
+}
+if(scene==="chicago"){
+c.push(["Work in a steel mill","Earn $38. Hot, noisy, physically demanding work.",()=>{p.job="Steel mill worker";p.money+=38;p.health-=10;return "You earn $38 working in a steel mill. Heat and dangerous conditions take a toll on your health.\n"+advance();}]);
+c.push(["Work in the stockyards","Earn $34. Difficult industrial work.",()=>{p.job="Stockyard worker";p.money+=34;p.health-=8;return "You earn $34 working in the stockyards. The work is physically exhausting.\n"+advance();}]);
+c.push(["Join a workers' organization","Support demands for better pay and safer conditions.",()=>{p.job="Organized worker";const event=advance();if(Math.random()<.55){p.money+=18;return "Workers organize and win a small improvement in pay. You earn $18.\n"+event;}return "The employer resists the workers' demands. Organizing is difficult and change is slow.\n"+event;}]);
+}
+if(scene==="iowa"){
+c.push(["Work for a local farmer","Earn $28 while learning about farming.",()=>{p.job="Farm laborer";p.money+=28;p.health-=3;return "You earn $28 working on a farm. The work is tiring, but you gain experience.\n"+advance();}]);
+c.push(["Rent farmland and buy seeds ($30)","Try to grow crops yourself.",()=>{if(!spend(30))return "You do not have enough money for seeds and land.";p.job="Tenant farmer";const event=advance();if(Math.random()<.35){p.money-=12;return "Drought damages your crops. You lose another $12.\n"+event;}p.money+=48;return "Your harvest is successful! You sell your crops and earn $48.\n"+event;}]);
+c.push(["Buy livestock ($40)","Invest in animals and a small farm.",()=>{if(!spend(40))return "You do not have enough money to buy livestock.";p.job="Small farmer";const event=advance();if(Math.random()<.25){p.money-=10;p.health-=8;return "A harsh winter causes problems for your animals. You lose $10 and 8 health.\n"+event;}p.money+=42;return "Your livestock produces useful goods and income. You earn $42.\n"+event;}]);
+}
+c.push(["Buy food and rest ($8)","Recover your strength.",()=>{if(!spend(8))return "You cannot afford food and rest right now.";p.health+=18;return "You buy food and take time to rest. You recover 18 health.";}]);
+c.push(["Move to another destination","Look for opportunities somewhere else.",()=>{relocate();return null;}]);
+c.push(["Finish your journey","End your character's story.",()=>{end("You decide to end your journey in "+p.location+". Your life in America has reached a new chapter.");return null;}]);
+$("ig-choices").replaceChildren();c.forEach(([title,detail,fn],i)=>{const b=document.createElement("button");b.type="button";b.className="choice";const t=document.createElement("span");t.textContent=(i+1)+". "+title;const s=document.createElement("small");s.textContent=detail;b.append(t,s);b.addEventListener("click",()=>{if(p.alive)perform(title,fn);});$("ig-choices").appendChild(b);});
+}
+function relocate(){$("ig-scene-title").textContent="🚂 A New Direction";$("ig-story").textContent="Starting over can be expensive, but another location may offer new opportunities. Choose your next destination.";picture("train");$("ig-feedback").classList.add("hidden");$("ig-choices").replaceChildren();[["New York City","ny",15],["Chicago","chicago",15],["Iowa","iowa",20]].forEach(([name,key,cost])=>{const b=document.createElement("button");b.className="choice";b.textContent="Move to "+name+" ($"+cost+")";b.addEventListener("click",()=>{if(!spend(cost)){$("ig-feedback").textContent="You do not have enough money for this trip.";$("ig-feedback").classList.remove("hidden");return;}p.location=name;addLog("Moved to "+name+".");sceneText(key);});$("ig-choices").appendChild(b);});const back=document.createElement("button");back.textContent="Go back";back.addEventListener("click",()=>sceneText(scene));$("ig-choices").appendChild(back);stats();}
+function createCharacter(){const name=$("ig-name").value.trim(),country=$("ig-country").value.trim(),age=Number($("ig-age").value),money=Number($("ig-money").value),health=Number($("ig-health").value);let error="";if(!name||!country)error="Please enter your character's name and country.";else if(!Number.isInteger(age)||age<1||age>85)error="Please enter an age from 1 to 85.";else if(!Number.isFinite(money)||money<0||money>10000)error="Please enter starting money from $0 to $10,000.";else if(!Number.isInteger(health)||health<1||health>100)error="Please enter health from 1 to 100.";if(error){$("ig-error").textContent=error;return;}p.name=name;p.country=country;p.age=age;p.money=money;p.health=health;p.year=1900;addLog(name+" arrived at Ellis Island from "+country+".");$("ig-intro").textContent="Welcome to America, "+name+". You have passed inspection and are free to begin your new life. You have $"+money+" in your pocket. Where will you go?";$("ig-destination-art").innerHTML='<svg viewBox="0 0 800 160" role="img" aria-label="A cartoon railroad leading toward the horizon"><rect width="800" height="160" fill="#bce8f2"/><path d="M0 115h800M0 145h800" stroke="#755d47" stroke-width="9"/><path d="M0 115L800 145M0 145L800 115" stroke="#c5a77b" stroke-width="4" stroke-dasharray="18 14"/><text x="400" y="65" text-anchor="middle" font-size="28" font-weight="bold" fill="#173b67">THE ROAD AHEAD!</text></svg>';show("ig-destination");}
+$("ig-start").addEventListener("click",()=>show("ig-character"));
+$("ig-back").addEventListener("click",()=>show("ig-opening"));
+$("ig-continue").addEventListener("click",createCharacter);
+$("ig-restart").addEventListener("click",()=>{fresh();["ig-name","ig-country"].forEach(id=>$(id).value="");$("ig-age").value=20;$("ig-money").value=100;$("ig-health").value=100;$("ig-error").textContent="";show("ig-opening");});
+root.querySelectorAll("[data-place]").forEach(b=>b.addEventListener("click",()=>{const place=b.dataset.place;const cost=place==="ny"?0:place==="chicago"?15:20;if(!spend(cost)){$("ig-travel-error").textContent="You need $"+cost+" for that railroad ticket. Choose another destination." ;return;}p.location=place==="ny"?"New York City":place==="chicago"?"Chicago":"Iowa";addLog("Traveled to "+p.location+".");show("ig-game");sceneText(place);}));
+fresh();
+})();
+</script>
+</body>
+</html>
